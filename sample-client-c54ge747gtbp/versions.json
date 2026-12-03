@@ -1,0 +1,7 @@
+{
+  "client": "Sample Client",
+  "versions": [
+    {"id": "v1", "date": "2026-12-03", "note": "First draft"},
+    {"id": "v2", "date": "2026-12-03", "note": "Animated frames"}
+  ]
+}

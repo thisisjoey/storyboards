@@ -1,0 +1,48 @@
+/* Layout for this storyboard version. Brand fonts and colours come from /_brand/brand.css */
+
+main { max-width: 1280px; margin: 0 auto; padding: 72px 32px 120px; }
+
+.intro { margin-bottom: 56px; }
+.meta { display: flex; gap: 14px; align-items: center; font-size: 20px; font-weight: 500; color: var(--hf-muted); }
+h1 { font-size: clamp(44px, 6vw, 80px); font-weight: 700; line-height: 1.02; margin: 16px 0 0; }
+.summary { font-size: 24px; line-height: 1.5; color: var(--hf-muted); max-width: 760px; margin: 20px 0 0; }
+
+.frames {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr));
+  gap: 32px;
+}
+
+.frame {
+  background: var(--hf-card);
+  border: 1px solid var(--hf-border);
+  border-radius: var(--hf-radius);
+  overflow: hidden;
+  transition: box-shadow .2s;
+}
+.frame:hover { box-shadow: 0 12px 36px rgba(0, 0, 0, .06); }
+
+.media {
+  aspect-ratio: 16 / 9;
+  background: #0A0A0A;
+  display: grid; place-items: center;
+}
+.media video, .media img { width: 100%; height: 100%; object-fit: cover; display: block; cursor: pointer; }
+.media.empty { background: repeating-linear-gradient(45deg, #F1EFEA 0 14px, #ECE9E3 14px 28px); }
+
+.body { padding: 28px 32px 32px; }
+.head { display: flex; justify-content: space-between; align-items: baseline; }
+.num { font-family: var(--hf-display); font-size: 20px; font-weight: 700; color: var(--hf-accent); }
+.time { font-size: 18px; color: var(--hf-muted); font-variant-numeric: tabular-nums; }
+
+.frame h2 { font-size: 30px; font-weight: 700; margin: 12px 0 0; }
+.text { font-size: 22px; line-height: 1.5; margin: 12px 0 0; }
+.vo {
+  font-size: 20px; line-height: 1.5; color: var(--hf-muted); font-style: italic;
+  margin: 16px 0 0; padding-left: 16px; border-left: 3px solid var(--hf-accent);
+}
+
+@media (max-width: 640px) {
+  main { padding: 48px 20px 80px; }
+  .body { padding: 22px 22px 26px; }
+}
