@@ -1,0 +1,6 @@
+{
+  "client": "Addis",
+  "versions": [
+    {"id": "v1", "date": "2026-12-03", "note": "Script and reference board"}
+  ]
+}
