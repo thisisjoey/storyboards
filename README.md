@@ -1,5 +1,7 @@
 # Holly Films storyboards
 
+> Agents and scripts publishing here: follow [AGENTS.md](AGENTS.md).
+
 Client storyboards, served at **https://storyboard.hollyfilms.com** with GitHub Pages.
 hollyfilms.com itself stays on Vercel; only the `storyboard` subdomain points here (CNAME in Vercel DNS).
 
