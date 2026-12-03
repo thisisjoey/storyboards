@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Storyboards · Holly Films</title>
+  <style>
+    :root { --bg: #0b0b0c; --card: #151517; --line: #242428; --text: #f2f2f2; --muted: #8a8a8f; --accent: #ff5a36; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: var(--bg); color: var(--text);
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; }
+    main { max-width: 880px; margin: 0 auto; padding: 72px 24px 96px; }
+    .brand { color: var(--muted); font-size: 18px; letter-spacing: 0.08em; text-transform: uppercase; }
+    h1 { font-size: clamp(36px, 6vw, 64px); font-weight: 600; letter-spacing: -0.02em; margin: 12px 0 48px; }
+    ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
+    a.version { display: flex; align-items: center; justify-content: space-between; gap: 24px;
+      padding: 28px 32px; background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+      color: inherit; text-decoration: none; transition: border-color .2s, transform .2s; }
+    a.version:hover { border-color: #3a3a40; transform: translateY(-2px); }
+    .id { font-size: 32px; font-weight: 600; }
+    .note { font-size: 20px; color: var(--muted); margin-top: 6px; }
+    .right { text-align: right; flex-shrink: 0; }
+    .date { font-size: 18px; color: var(--muted); }
+    .badge { display: inline-block; margin-top: 8px; padding: 6px 14px; border-radius: 999px;
+      background: var(--accent); color: #fff; font-size: 16px; font-weight: 600; }
+    .empty { color: var(--muted); font-size: 20px; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="brand">Holly Films</div>
+    <h1 id="client">Storyboards</h1>
+    <ul id="list"><li class="empty">Loading…</li></ul>
+  </main>
+  <script>
+    (async () => {
+      const list = document.getElementById('list');
+      try {
+        const res = await fetch('versions.json', { cache: 'no-store' });
+        const data = await res.json();
+        if (data.client) {
+          document.getElementById('client').textContent = data.client;
+          document.title = data.client + ' · Holly Films';
+        }
+        const versions = (data.versions || []).slice().sort(
+          (a, b) => parseInt(b.id.slice(1), 10) - parseInt(a.id.slice(1), 10));
+        if (!versions.length) { list.innerHTML = '<li class="empty">Nothing here yet.</li>'; return; }
+        list.innerHTML = '';
+        versions.forEach((v, i) => {
+          const li = document.createElement('li');
+          const a = document.createElement('a');
+          a.className = 'version';
+          a.href = v.id + '/';
+          const left = document.createElement('div');
+          const id = document.createElement('div'); id.className = 'id'; id.textContent = v.id.toUpperCase();
+          left.appendChild(id);
+          if (v.note) { const n = document.createElement('div'); n.className = 'note'; n.textContent = v.note; left.appendChild(n); }
+          const right = document.createElement('div'); right.className = 'right';
+          if (v.date) { const d = document.createElement('div'); d.className = 'date'; d.textContent = v.date; right.appendChild(d); }
+          if (i === 0) { const b = document.createElement('span'); b.className = 'badge'; b.textContent = 'Latest'; right.appendChild(b); }
+          a.append(left, right); li.appendChild(a); list.appendChild(li);
+        });
+      } catch (e) {
+        list.innerHTML = '<li class="empty">Could not load versions.</li>';
+      }
+    })();
+  </script>
+</body>
+</html>
