@@ -12,14 +12,13 @@ rebuild_one() {
   name=$(client_name_of "$dir")
   [ -n "$name" ] || name="$(basename "$dir")"
   rebuild_versions "$dir" "$name"
-  echo "Rebuilt $(basename "$dir")/versions.json"
+  echo "Rebuilt storyboards/$(basename "$dir")/versions.json"
 }
 
 if [ -n "${1:-}" ]; then
-  rebuild_one "$REPO_ROOT/${1%/}"
+  rebuild_one "$CLIENTS_DIR/$(client_folder_name "$1")"
 else
-  for dir in "$REPO_ROOT"/*/; do
-    case "$(basename "$dir")" in _template|scripts) continue ;; esac
+  for dir in "$CLIENTS_DIR"/*/; do
     [ -f "$dir/index.html" ] && rebuild_one "$dir"
   done
 fi

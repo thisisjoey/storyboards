@@ -19,25 +19,26 @@ hollyfilms.com itself stays on Vercel; only the `storyboard` subdomain points he
 │   ├── client/           Client page that lists all versions
 │   └── version/          Starter storyboard (index.html, style.css, app.js, storyboard.js, assets/)
 ├── scripts/              Helpers to create clients and versions
-└── <client>-<random>/    One folder per client, e.g. initia-risk-k7f3x9q2m4wb
-    ├── index.html        Lists the versions (reads versions.json)
-    ├── versions.json     Built by the scripts
-    ├── v1/
-    │   ├── index.html    The storyboard
-    │   ├── storyboard.js Content of the template storyboard
-    │   ├── version.json  Date and note for this version
-    │   └── assets/       Videos, images, audio for this version
-    └── v2/ ...
+└── storyboards/         All clients live here, so the repo root stays clean
+    └── <client>-<random>/    One folder per client, e.g. initia-risk-k7f3x9q2m4wb
+        ├── index.html        Lists the versions (reads versions.json)
+        ├── versions.json     Built by the scripts
+        ├── v1/
+        │   ├── index.html    The storyboard
+        │   ├── storyboard.js Content of the template storyboard
+        │   ├── version.json  Date and note for this version
+        │   └── assets/       Videos, images, audio for this version
+        └── v2/ ...
 ```
 
 Links you send to a client:
 
-- All versions: `https://storyboard.hollyfilms.com/<client-folder>/`
-- One version: `https://storyboard.hollyfilms.com/<client-folder>/v2/`
+- All versions: `https://storyboard.hollyfilms.com/storyboards/<client-folder>/`
+- One version: `https://storyboard.hollyfilms.com/storyboards/<client-folder>/v2/`
 
 The random part of the folder name (12 characters) is what keeps a client from finding other clients.
 Wrong or incomplete links never show a folder list: GitHub Pages serves `404.html`, which sends the visitor to hollyfilms.com.
-The bare subdomain and `/_template/` also redirect there. Never link client folders from anywhere public.
+The bare subdomain, `/storyboards/` and `/_template/` also redirect there. Never link client folders from anywhere public.
 
 ## New client (terminal, from the repo folder)
 
@@ -45,7 +46,7 @@ The bare subdomain and `/_template/` also redirect there. Never link client fold
 scripts/new-client.sh "Initia Risk" "First draft"
 ```
 
-Creates `initia-risk-xxxxxxxxxxxx/` with `v1/` inside and prints the links.
+Creates `storyboards/initia-risk-xxxxxxxxxxxx/` with `v1/` inside and prints the links.
 
 ## New version
 
@@ -69,7 +70,7 @@ Two ways, both fine:
 ## Without the terminal (github.com)
 
 1. Copy the folder name pattern: `clientname-` plus 12 random letters/numbers.
-2. **Add file → Create new file**, name it `clientname-abc123def456/v1/index.html`, paste a storyboard.
+2. **Add file → Create new file**, name it `storyboards/clientname-abc123def456/v1/index.html`, paste a storyboard.
 3. **Add file → Upload files** inside `v1/assets/` for videos.
 4. Copy `_template/client/index.html` to the client folder and create `versions.json` like:
    ```json

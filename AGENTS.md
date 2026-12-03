@@ -9,30 +9,33 @@ Every push to `main` is visible to clients. Work carefully and follow the steps 
 ## 1. How the site is organised
 
 ```
-<client-slug>-<12 random chars>/      one folder per client, e.g. acme-k7f3x9q2m4wb/
-├── index.html                        version list (copied from _template/client, never edit per client)
-├── versions.json                     built by the scripts, never edit by hand
-├── v1/                               one folder per version, never renamed or reused
-│   ├── index.html, style.css, app.js
-│   ├── storyboard.js                 the content of a template storyboard
-│   ├── version.json                  {"date": "...", "note": "..."}
-│   └── assets/                       videos, images, audio for this version only
-└── v2/ ...
+storyboards/                              ALL client folders live here, nothing else
+└── <client-slug>-<12 random chars>/      one folder per client, e.g. acme-k7f3x9q2m4wb/
+    ├── index.html                        version list (copied from _template/client, never edit per client)
+    ├── versions.json                     built by the scripts, never edit by hand
+    ├── v1/                               one folder per version, never renamed or reused
+    │   ├── index.html, style.css, app.js
+    │   ├── storyboard.js                 the content of a template storyboard
+    │   ├── version.json                  {"date": "...", "note": "..."}
+    │   └── assets/                       videos, images, audio for this version only
+    └── v2/ ...
 ```
+
+The repo root holds only shared files. Client folders never go in the root, so the repo stays clean however many clients there are.
 
 Shared files (change only through a pull request, see section 5):
 `index.html`, `404.html`, `robots.txt`, `.nojekyll`, `CNAME`, `_brand/`, `_template/`, `scripts/`, `README.md`, `AGENTS.md`, `CLAUDE.md`.
 
 Links given to a client:
-- All versions: `https://storyboard.hollyfilms.com/<client-folder>/`
-- One version: `https://storyboard.hollyfilms.com/<client-folder>/vN/`
+- All versions: `https://storyboard.hollyfilms.com/storyboards/<client-folder>/`
+- One version: `https://storyboard.hollyfilms.com/storyboards/<client-folder>/vN/`
 
 ---
 
 ## 2. Protocol: new client
 
 1. Pull the latest `main` first.
-2. Check the client does not already have a folder: `ls -d <client-slug>-*`. If it does, add a version instead (section 3).
+2. Check the client does not already have a folder: `ls -d storyboards/<client-slug>-*`. If it does, add a version instead (section 3).
 3. Run `scripts/new-client.sh "Client Name" "Short note"`. Never invent the folder name yourself; the script makes the random id.
 4. Fill in `v1/` (section 4).
 5. Verify (section 6).
@@ -42,7 +45,7 @@ Links given to a client:
 ## 3. Protocol: new version for an existing client
 
 1. Pull the latest `main`.
-2. Find the client folder: `ls -d <client-slug>-*`. If more than one matches, ask the user which one.
+2. Find the client folder: `ls -d storyboards/<client-slug>-*`. If more than one matches, ask the user which one.
 3. Run `scripts/new-version.sh <client-folder> "What changed"`. It copies the latest version without assets.
    Add `--with-assets` only if most assets carry over unchanged.
 4. Edit only the new `vN/` folder (section 4).
@@ -93,7 +96,7 @@ Writing rules (Holly Films style):
 
 - Use the scripts for every new client and version.
 - Treat every published version as frozen. Changes always go in a new version.
-- Keep each client's files inside that client's folder.
+- Keep each client's files inside that client's folder, under `storyboards/`.
 - Check the whole site still redirects wrong links to hollyfilms.com after any change to shared files.
 - Use one commit per client update with a clear message (section 7).
 - Tell the user exactly which links changed.
@@ -103,6 +106,7 @@ Writing rules (Holly Films style):
 
 - Don't edit, rename, delete or overwrite an existing `vN/` folder, or an existing client folder. Exception: the user explicitly asks (for example to fix a typo they point at, or to remove a finished project).
 - Don't create client folders by hand or with a guessable name (no `acme/`, `acme-v2/`, `test/`).
+- Don't put client folders, assets or test pages in the repo root or anywhere outside `storyboards/`.
 - Don't link, list or mention one client's folder in another client's pages, in the root pages, in `404.html` or in README examples.
 - Don't add a client list, sitemap, index of folders or search page anywhere.
 - Don't change `index.html`, `404.html`, `robots.txt`, `.nojekyll` or `CNAME` at the root. Deleting `CNAME` takes the domain offline.
@@ -125,16 +129,16 @@ Run from the repo root:
 python3 -m http.server 8765
 ```
 
-Then open `http://localhost:8765/<client-folder>/` and the new `vN/` and check:
+Then open `http://localhost:8765/storyboards/<client-folder>/` and the new `vN/` and check:
 
 - [ ] Version list shows the new version marked Latest, with the right date and note.
 - [ ] Every frame loads: no broken images, videos play, no console errors.
 - [ ] Logo header and "All versions" link work.
 - [ ] Text is large, short and has no em dashes.
-- [ ] `grep -L 'noindex' <client-folder>/index.html <client-folder>/v*/index.html` prints nothing.
-- [ ] `du -sh <client-folder>/vN` is within budget and no single file is over 25 MB:
-      `find <client-folder> -size +25M`
-- [ ] `git status` shows changes only inside that client folder.
+- [ ] `grep -L 'noindex' storyboards/<client-folder>/index.html storyboards/<client-folder>/v*/index.html` prints nothing.
+- [ ] `du -sh storyboards/<client-folder>/vN` is within budget and no single file is over 25 MB:
+      `find storyboards/<client-folder> -size +25M`
+- [ ] `git status` shows changes only inside `storyboards/<client-folder>/`.
 
 ## 7. Commit, push, report
 
@@ -160,5 +164,5 @@ Wait for `completed success` (about a minute), then report to the user:
 
 ## 8. Removing a project
 
-Only when the user asks. Delete the whole client folder in one commit (`Remove <client-folder>`), push, and confirm the old links now redirect to hollyfilms.com.
+Only when the user asks. Delete the whole `storyboards/<client-folder>/` in one commit (`Remove <client-folder>`), push, and confirm the old links now redirect to hollyfilms.com.
 Git history keeps the files; if they must be gone completely, tell the user it needs a history rewrite and leave that decision to them.

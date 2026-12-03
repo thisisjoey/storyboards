@@ -6,7 +6,7 @@ This repo is the GitHub Pages site for https://storyboard.hollyfilms.com (Holly 
 
 Key points:
 
-- One folder per client (`<client-slug>-<12 random chars>`), one frozen `vN/` folder per version with its own `assets/`. Create them only with `scripts/new-client.sh` and `scripts/new-version.sh`.
+- All clients live in `storyboards/`, never in the repo root. One folder per client (`storyboards/<client-slug>-<12 random chars>`), one frozen `vN/` folder per version with its own `assets/`. Create them only with `scripts/new-client.sh` and `scripts/new-version.sh`.
 - Never edit a published version; add a new one.
 - Root `index.html` and `404.html` redirect to https://hollyfilms.com. Never list or link client folders anywhere.
 - Every page keeps `noindex` and the `/_brand/brand.css` header (colours and fonts from thisisjoey/hollyfilmsv3, app/globals.css).
