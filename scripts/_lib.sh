@@ -2,7 +2,8 @@
 # Shared helpers for the storyboard scripts. Works with macOS bash 3.2.
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-SITE_URL="https://storyboard.hollyfilms.com"
+CLIENTS_DIR="$REPO_ROOT/storyboards"     # every client folder lives in here
+SITE_URL="https://storyboard.hollyfilms.com/storyboards"
 
 # Make text safe to drop inside a JSON/JS string: no backslashes, double quotes become single quotes.
 json_escape() {
@@ -53,4 +54,11 @@ client_name_of() {
 
 latest_version_num() {
   ls -d "$1"/v[0-9]* 2>/dev/null | sed 's#.*/v##' | grep -E '^[0-9]+$' | sort -n | tail -n 1
+}
+
+# Accept "acme-xxx", "acme-xxx/" or "storyboards/acme-xxx" and print the bare folder name
+client_folder_name() {
+  local c="${1%/}"
+  c="${c#storyboards/}"
+  printf '%s' "$c"
 }

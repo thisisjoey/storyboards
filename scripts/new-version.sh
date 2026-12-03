@@ -13,13 +13,13 @@ note="${2:-}"
 with_assets="${3:-}"
 if [ "$note" = "--with-assets" ]; then with_assets="--with-assets"; note=""; fi
 
-client="${client%/}"
-client_dir="$REPO_ROOT/$client"
+client=$(client_folder_name "$client")
+client_dir="$CLIENTS_DIR/$client"
 
 if [ -z "$client" ] || [ ! -d "$client_dir" ]; then
   echo "Usage: scripts/new-version.sh <client-folder> [\"note\"] [--with-assets]" >&2
   echo "Client folders:" >&2
-  ls -d "$REPO_ROOT"/*/ | sed "s#$REPO_ROOT/##; s#/\$##" | grep -vE '^(_template|scripts)$' | sed 's/^/  /' >&2
+  ls -d "$CLIENTS_DIR"/*/ 2>/dev/null | sed "s#$CLIENTS_DIR/##; s#/\$##" | sed 's/^/  /' >&2
   exit 1
 fi
 
@@ -55,7 +55,7 @@ name=$(client_name_of "$client_dir")
 rebuild_versions "$client_dir" "$name"
 
 echo ""
-echo "Created $client/v$next (copied from ${src#$REPO_ROOT/})"
+echo "Created storyboards/$client/v$next (copied from ${src#$REPO_ROOT/})"
 echo "  $SITE_URL/$client/v$next/"
 if [ "$with_assets" != "--with-assets" ]; then
   echo "  Assets were not copied. Reuse old ones with paths like ../v$last/assets/01.mp4, or add new files to v$next/assets/."

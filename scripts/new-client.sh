@@ -19,7 +19,8 @@ base=$(printf '%s' "$name" | tr '[:upper:]' '[:lower:]' | sed -e 's/[^a-z0-9]\{1
 [ -n "$base" ] || base="client"
 suffix=$(LC_ALL=C tr -dc 'a-z0-9' < /dev/urandom | head -c 12 || true)
 slug="$base-$suffix"
-client_dir="$REPO_ROOT/$slug"
+mkdir -p "$CLIENTS_DIR"
+client_dir="$CLIENTS_DIR/$slug"
 
 if [ -e "$client_dir" ]; then
   echo "Folder $slug already exists, run again." >&2
@@ -36,8 +37,8 @@ write_version_meta "$client_dir/v1" "$note"
 rebuild_versions "$client_dir" "$name"
 
 echo ""
-echo "Created $slug"
+echo "Created storyboards/$slug"
 echo "  Client page:  $SITE_URL/$slug/"
 echo "  Version 1:    $SITE_URL/$slug/v1/"
 echo ""
-echo "Next: edit $slug/v1/storyboard.js, drop videos in $slug/v1/assets/, then commit and push."
+echo "Next: edit storyboards/$slug/v1/storyboard.js, drop videos in storyboards/$slug/v1/assets/, then commit and push."
