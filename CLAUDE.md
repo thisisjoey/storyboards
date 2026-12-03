@@ -2,13 +2,14 @@
 
 This repo is the GitHub Pages site for https://storyboard.hollyfilms.com (Holly Films client storyboards).
 
-- One folder per client, named `<client-slug>-<12 random chars>`. Inside: `index.html` (version list), `versions.json`, and `v1/`, `v2/`, ... Each version has its own `assets/`.
-- Create clients and versions with `scripts/new-client.sh` and `scripts/new-version.sh`; run `scripts/rebuild-index.sh` after manual changes to version folders.
-- Root `index.html` and `404.html` redirect to https://hollyfilms.com; keep it that way so wrong links never show anything.
-- Never list or link client folders from the root `index.html`, `404.html` or README examples with real slugs.
-- Every page needs `<meta name="robots" content="noindex, nofollow">`.
-- Do not delete `CNAME`, `.nojekyll` or `robots.txt`.
-- Old versions are a record of what the client saw: do not edit them, create a new version instead.
-- Brand: every page links `/_brand/brand.css` and uses the `hf-nav` header with the logo; colours and fonts match hollyfilms.com (source repo thisisjoey/hollyfilmsv3, app/globals.css).
-- Design: minimal, large text (body 20px or more), leave out text that is not needed.
-- Keep files under 100 MB and the repo under 1 GB.
+**Read and follow `AGENTS.md` before adding or changing anything.** It is the full protocol: structure, steps for new clients and versions, asset rules, dos and don'ts, verification and reporting.
+
+Key points:
+
+- One folder per client (`<client-slug>-<12 random chars>`), one frozen `vN/` folder per version with its own `assets/`. Create them only with `scripts/new-client.sh` and `scripts/new-version.sh`.
+- Never edit a published version; add a new one.
+- Root `index.html` and `404.html` redirect to https://hollyfilms.com. Never list or link client folders anywhere.
+- Every page keeps `noindex` and the `/_brand/brand.css` header (colours and fonts from thisisjoey/hollyfilmsv3, app/globals.css).
+- Client folders can go straight to `main`; shared files (`_brand/`, `_template/`, `scripts/`, root files, docs) go through a pull request.
+- Design: minimal, large text (20 px or more), no em dashes, leave out text that is not needed.
+- Files under 25 MB, repo under 1 GB, nothing confidential (the repo is public).
