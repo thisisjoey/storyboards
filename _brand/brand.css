@@ -1,0 +1,60 @@
+/* Holly Films brand, matched to hollyfilms.com (Inter + Syne, cream / charcoal / coral). Shared by every page. */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Syne:wght@600;700&display=swap");
+
+:root {
+  --hf-bg: #FAF9F6;          /* warm cream */
+  --hf-text: #0A0A0A;
+  --hf-primary: #1A1A1A;     /* deep charcoal */
+  --hf-accent: #E8341A;      /* coral red */
+  --hf-muted: #6B6B6B;
+  --hf-border: #E5E5E5;
+  --hf-card: #FFFFFF;
+  --hf-radius: 12px;
+  --hf-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --hf-display: "Syne", "Inter", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: var(--hf-bg);
+  color: var(--hf-text);
+  font-family: var(--hf-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: var(--hf-accent); color: #fff; }
+
+h1, h2, h3 { font-family: var(--hf-display); letter-spacing: -0.02em; }
+
+/* Black top bar with coral underline, like the site navbar */
+.hf-nav {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 32px;
+  background: rgba(0, 0, 0, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 2px solid var(--hf-accent);
+}
+.hf-logo { display: flex; align-items: flex-end; gap: 12px; text-decoration: none; }
+.hf-logo img { height: 24px; width: auto; display: block; }
+.hf-nav-link {
+  color: rgba(255, 255, 255, 0.75); text-decoration: none;
+  font-size: 18px; font-weight: 500;
+  transition: color .2s;
+}
+.hf-nav-link:hover { color: #fff; }
+
+.hf-pill {
+  display: inline-block; padding: 6px 14px; border-radius: 999px;
+  background: var(--hf-accent); color: #fff;
+  font-size: 15px; font-weight: 600; letter-spacing: 0.02em;
+}
+
+@media (max-width: 640px) {
+  .hf-nav { padding: 14px 20px; }
+  .hf-logo img { height: 20px; }
+  .hf-nav-link { font-size: 16px; }
+}
