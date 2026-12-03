@@ -7,16 +7,17 @@ hollyfilms.com itself stays on Vercel; only the `storyboard` subdomain points he
 
 ```
 /
-├── index.html            Plain Holly Films page (no client list, on purpose)
-├── 404.html              Shown for wrong links
+├── index.html            Redirects to hollyfilms.com
+├── 404.html              Any wrong link redirects to hollyfilms.com
 ├── robots.txt            Keeps everything out of search engines
 ├── .nojekyll             Serve files as they are (no Jekyll build)
 ├── CNAME                 storyboard.hollyfilms.com (set by GitHub, do not delete)
+├── _brand/               Logo, favicon and brand.css (fonts and colours from hollyfilms.com)
 ├── _template/
 │   ├── client/           Client page that lists all versions
 │   └── version/          Starter storyboard (index.html, style.css, app.js, storyboard.js, assets/)
 ├── scripts/              Helpers to create clients and versions
-└── <client>-<random>/    One folder per client, e.g. initia-risk-k7f3x9q2
+└── <client>-<random>/    One folder per client, e.g. initia-risk-k7f3x9q2m4wb
     ├── index.html        Lists the versions (reads versions.json)
     ├── versions.json     Built by the scripts
     ├── v1/
@@ -32,7 +33,9 @@ Links you send to a client:
 - All versions: `https://storyboard.hollyfilms.com/<client-folder>/`
 - One version: `https://storyboard.hollyfilms.com/<client-folder>/v2/`
 
-The random part of the folder name is what keeps a client from finding other clients. Never link client folders from the root page.
+The random part of the folder name (12 characters) is what keeps a client from finding other clients.
+Wrong or incomplete links never show a folder list: GitHub Pages serves `404.html`, which sends the visitor to hollyfilms.com.
+The bare subdomain and `/_template/` also redirect there. Never link client folders from anywhere public.
 
 ## New client (terminal, from the repo folder)
 
@@ -40,12 +43,12 @@ The random part of the folder name is what keeps a client from finding other cli
 scripts/new-client.sh "Initia Risk" "First draft"
 ```
 
-Creates `initia-risk-xxxxxxxx/` with `v1/` inside and prints the links.
+Creates `initia-risk-xxxxxxxxxxxx/` with `v1/` inside and prints the links.
 
 ## New version
 
 ```bash
-scripts/new-version.sh initia-risk-xxxxxxxx "Changes after call on 5 Dec"
+scripts/new-version.sh initia-risk-xxxxxxxxxxxx "Changes after call on 5 Dec"
 ```
 
 Copies the latest version's files (not its assets) into the next `vN/`. Add `--with-assets` to copy the assets too.
@@ -63,17 +66,23 @@ Two ways, both fine:
 
 ## Without the terminal (github.com)
 
-1. Copy the folder name pattern: `clientname-` plus 8 random letters/numbers.
-2. **Add file → Create new file**, name it `clientname-abc12345/v1/index.html`, paste a storyboard.
+1. Copy the folder name pattern: `clientname-` plus 12 random letters/numbers.
+2. **Add file → Create new file**, name it `clientname-abc123def456/v1/index.html`, paste a storyboard.
 3. **Add file → Upload files** inside `v1/assets/` for videos.
 4. Copy `_template/client/index.html` to the client folder and create `versions.json` like:
    ```json
    { "client": "Client Name", "versions": [ {"id": "v1", "date": "2026-12-03", "note": "First draft"} ] }
    ```
 
+## Branding
+
+All pages load `/_brand/brand.css`: cream background, black top bar with the coral line, Inter for text and Syne for headings,
+the same as hollyfilms.com. Change colours there and every storyboard follows. Custom storyboards can use it too:
+`<link rel="stylesheet" href="/_brand/brand.css">` plus the `hf-nav` header from the template.
+
 ## Limits
 
 - Browser upload on github.com: max **25 MB** per file. With git or GitHub Desktop: max **100 MB** per file.
 - Whole site: max **1 GB**. Export videos as H.264 MP4, around 1080p, and delete old client folders when a project ends.
 - Bandwidth: soft limit 100 GB per month.
-- Everything here is public to anyone who knows a link (and the repo itself is public). Do not put anything confidential here.
+- The repo is public, so anyone who finds github.com/thisisjoey/storyboards can see the folder names. Fine for non-sensitive work; for full privacy, move the files to a private repo and deploy from a public one with GitHub Actions.

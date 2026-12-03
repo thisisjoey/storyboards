@@ -4,18 +4,29 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
+  <script>
+    // The template folder is not meant to be opened directly.
+    if (location.pathname.indexOf('/_template/') === 0) location.replace('https://hollyfilms.com');
+  </script>
   <title>Storyboard · Holly Films</title>
+  <link rel="icon" href="/_brand/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/_brand/favicon-32x32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/_brand/apple-touch-icon.png">
+  <link rel="stylesheet" href="/_brand/brand.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="top">
-    <a class="back" href="../">← All versions</a>
-    <span class="brand">Holly Films</span>
+  <header class="hf-nav">
+    <a class="hf-logo" href="https://hollyfilms.com" aria-label="Holly Films">
+      <img src="/_brand/logo-mark-dark.svg" alt="">
+      <img src="/_brand/logo-wordmark-dark.svg" alt="Holly Films">
+    </a>
+    <a class="hf-nav-link" href="../">All versions</a>
   </header>
 
   <main>
     <section class="intro">
-      <div class="meta"><span id="client"></span><span id="version" class="pill"></span></div>
+      <div class="meta"><span id="client"></span><span id="version" class="hf-pill"></span></div>
       <h1 id="title"></h1>
       <p id="summary" class="summary"></p>
     </section>

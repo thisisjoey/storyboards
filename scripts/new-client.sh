@@ -17,7 +17,7 @@ fi
 
 base=$(printf '%s' "$name" | tr '[:upper:]' '[:lower:]' | sed -e 's/[^a-z0-9]\{1,\}/-/g' -e 's/^-//' -e 's/-$//')
 [ -n "$base" ] || base="client"
-suffix=$(LC_ALL=C tr -dc 'a-z0-9' < /dev/urandom | head -c 8 || true)
+suffix=$(LC_ALL=C tr -dc 'a-z0-9' < /dev/urandom | head -c 12 || true)
 slug="$base-$suffix"
 client_dir="$REPO_ROOT/$slug"
 

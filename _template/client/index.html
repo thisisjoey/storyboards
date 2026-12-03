@@ -4,35 +4,49 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
+  <script>
+    // The template folder is not meant to be opened directly.
+    if (location.pathname.indexOf('/_template/') === 0) location.replace('https://hollyfilms.com');
+  </script>
   <title>Storyboards · Holly Films</title>
+  <link rel="icon" href="/_brand/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/_brand/favicon-32x32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/_brand/apple-touch-icon.png">
+  <link rel="stylesheet" href="/_brand/brand.css">
   <style>
-    :root { --bg: #0b0b0c; --card: #151517; --line: #242428; --text: #f2f2f2; --muted: #8a8a8f; --accent: #ff5a36; }
-    * { box-sizing: border-box; }
-    html, body { margin: 0; background: var(--bg); color: var(--text);
-      font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; }
-    main { max-width: 880px; margin: 0 auto; padding: 72px 24px 96px; }
-    .brand { color: var(--muted); font-size: 18px; letter-spacing: 0.08em; text-transform: uppercase; }
-    h1 { font-size: clamp(36px, 6vw, 64px); font-weight: 600; letter-spacing: -0.02em; margin: 12px 0 48px; }
+    main { max-width: 880px; margin: 0 auto; padding: 80px 24px 120px; }
+    .eyebrow { color: var(--hf-muted); font-size: 18px; font-weight: 500; }
+    h1 { font-size: clamp(40px, 6vw, 72px); font-weight: 700; line-height: 1.05; margin: 12px 0 56px; }
     ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
-    a.version { display: flex; align-items: center; justify-content: space-between; gap: 24px;
-      padding: 28px 32px; background: var(--card); border: 1px solid var(--line); border-radius: 18px;
-      color: inherit; text-decoration: none; transition: border-color .2s, transform .2s; }
-    a.version:hover { border-color: #3a3a40; transform: translateY(-2px); }
-    .id { font-size: 32px; font-weight: 600; }
-    .note { font-size: 20px; color: var(--muted); margin-top: 6px; }
-    .right { text-align: right; flex-shrink: 0; }
-    .date { font-size: 18px; color: var(--muted); }
-    .badge { display: inline-block; margin-top: 8px; padding: 6px 14px; border-radius: 999px;
-      background: var(--accent); color: #fff; font-size: 16px; font-weight: 600; }
-    .empty { color: var(--muted); font-size: 20px; }
+    a.version {
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+      padding: 28px 32px; background: var(--hf-card);
+      border: 1px solid var(--hf-border); border-radius: var(--hf-radius);
+      color: inherit; text-decoration: none;
+      transition: border-color .2s, transform .2s, box-shadow .2s;
+    }
+    a.version:hover { border-color: var(--hf-primary); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0,0,0,.06); }
+    .id { font-family: var(--hf-display); font-size: 32px; font-weight: 700; }
+    .note { font-size: 20px; color: var(--hf-muted); margin-top: 6px; }
+    .right { text-align: right; flex-shrink: 0; display: grid; gap: 10px; justify-items: end; }
+    .date { font-size: 18px; color: var(--hf-muted); }
+    .empty { color: var(--hf-muted); font-size: 20px; }
   </style>
 </head>
 <body>
+  <header class="hf-nav">
+    <a class="hf-logo" href="https://hollyfilms.com" aria-label="Holly Films">
+      <img src="/_brand/logo-mark-dark.svg" alt="">
+      <img src="/_brand/logo-wordmark-dark.svg" alt="Holly Films">
+    </a>
+  </header>
+
   <main>
-    <div class="brand">Holly Films</div>
-    <h1 id="client">Storyboards</h1>
+    <div class="eyebrow">Storyboards</div>
+    <h1 id="client">&nbsp;</h1>
     <ul id="list"><li class="empty">Loading…</li></ul>
   </main>
+
   <script>
     (async () => {
       const list = document.getElementById('list');
@@ -58,7 +72,7 @@
           if (v.note) { const n = document.createElement('div'); n.className = 'note'; n.textContent = v.note; left.appendChild(n); }
           const right = document.createElement('div'); right.className = 'right';
           if (v.date) { const d = document.createElement('div'); d.className = 'date'; d.textContent = v.date; right.appendChild(d); }
-          if (i === 0) { const b = document.createElement('span'); b.className = 'badge'; b.textContent = 'Latest'; right.appendChild(b); }
+          if (i === 0) { const b = document.createElement('span'); b.className = 'hf-pill'; b.textContent = 'Latest'; right.appendChild(b); }
           a.append(left, right); li.appendChild(a); list.appendChild(li);
         });
       } catch (e) {
