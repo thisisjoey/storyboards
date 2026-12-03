@@ -24,7 +24,6 @@ $('title').textContent = B.title;
 $('lede').textContent = B.lede;
 $('meta').textContent = 'Script and reference board · ' + B.version + ' · ' + B.date;
 $('music').textContent = B.music.status + ' · ' + B.music.note;
-$('closest').innerHTML = B.closest.map(c => `<li><a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">${esc(c.t)}</a><span>${esc(c.by)}</span><p>${esc(c.note)}</p></li>`).join('');
 
 /* boards */
 const web = s => s.web && s.web.length ? `<ul class="web"><li class="lbl">From outside</li>${s.web.map(w => `<li><a href="${esc(w.url)}" target="_blank" rel="noopener noreferrer">${esc(w.t)}</a><span>${esc(w.by)}</span><p>${esc(w.note)}</p></li>`).join('')}</ul>` : '';

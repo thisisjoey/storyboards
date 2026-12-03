@@ -30,12 +30,6 @@ h1{font-size:clamp(40px,5vw,62px);line-height:1.02;letter-spacing:-.025em;margin
 .card{border:1px solid var(--line);border-radius:16px;padding:18px 20px;background:var(--white)}
 .card h3{margin:0 0 6px;font-size:16px;font-weight:600;color:var(--muted);letter-spacing:0}
 .card p{margin:0;font-size:20px;line-height:1.45;color:var(--body)}
-.closest{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.closest a{font-weight:600;text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:4px}
-.closest a:hover{text-decoration-color:var(--ink)}
-.closest span{color:var(--dim);font-size:16px;margin-left:6px}
-.closest p{font-size:18px;margin-top:2px}
-.closest li:first-child a{font-size:22px}
 .music{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:center;background:var(--paper);border-style:dashed;border-color:var(--line2)}
 .mplay{width:48px;height:48px;border-radius:50%;border:1px dashed var(--line2);background:var(--white);color:var(--dim);display:grid;place-items:center;grid-row:span 2;cursor:not-allowed}
 .mplay svg{width:18px;height:18px}

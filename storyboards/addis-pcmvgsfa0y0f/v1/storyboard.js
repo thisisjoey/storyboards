@@ -9,11 +9,6 @@ window.BOARD = {
   date: "3 December 2026",
   lede: "A 70 second film told in chat messages. No voiceover. Press play for a rough cut of the references, or scroll through every shot.",
   music: { status: "To be chosen", note: "Upbeat, around 110 BPM" },
-  closest: [
-    { t: "Parisian Love", by: "Google, 2009", url: "https://www.youtube.com/watch?v=nnsSUqgkDwU", note: "A whole story told in typed search queries. Music, no voiceover, about a minute. Our film with chat in place of search." },
-    { t: "Noah", by: "Cederberg and Woodman, 2013", url: "https://vimeo.com/65935223", note: "A short film told entirely in chat windows." },
-    { t: "Life in Text", by: "L. and J. Jacobs, 2013", url: "https://vimeo.com/78705082", note: "A relationship told through one text thread." }
-  ],
   acts: [
     { k: "Part 1 · Monday", h: "The question goes looking for someone", p: "A customer asks something simple. It gets passed along until it reaches someone who is asleep.", day: 0 },
     { k: "Part 2 · Tuesday", h: "The trail goes cold", p: "The one person who knew has left. The team digs through old messages. The customer waits.", day: 1 },
