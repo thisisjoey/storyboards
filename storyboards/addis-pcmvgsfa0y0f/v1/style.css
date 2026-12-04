@@ -30,11 +30,16 @@ h1{font-size:clamp(40px,5vw,62px);line-height:1.02;letter-spacing:-.025em;margin
 .card{border:1px solid var(--line);border-radius:16px;padding:18px 20px;background:var(--white)}
 .card h3{margin:0 0 6px;font-size:16px;font-weight:600;color:var(--muted);letter-spacing:0}
 .card p{margin:0;font-size:20px;line-height:1.45;color:var(--body)}
-.music{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:center;background:var(--paper);border-style:dashed;border-color:var(--line2)}
-.mplay{width:48px;height:48px;border-radius:50%;border:1px dashed var(--line2);background:var(--white);color:var(--dim);display:grid;place-items:center;grid-row:span 2;cursor:not-allowed}
-.mplay svg{width:18px;height:18px}
+.music{display:grid;gap:14px;background:var(--paper);border-style:dashed;border-color:var(--line2)}
 .music b{font-size:20px;font-weight:600}
-.music .mono{font-size:15px;color:var(--muted)}
+.mtrack{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;align-items:center}
+.mplay{width:48px;height:48px;border-radius:50%;border:1px solid var(--ink);background:var(--white);color:var(--ink);display:grid;place-items:center;grid-row:span 2;cursor:pointer}
+.mplay svg{width:18px;height:18px}
+.mplay.on{background:var(--ink);color:var(--white)}
+.mname{font-size:20px;font-weight:600;line-height:1.3}
+.mtrack .mono{font-size:15px;color:var(--muted)}
+.mtrack.sel .mono::after{content:" · plays with the cut"}
+.mnote{margin:0;font-size:15px;color:var(--muted)}
 
 /* player */
 .player{background:var(--ink);border-radius:18px;overflow:hidden;box-shadow:0 24px 60px rgba(10,10,10,.12)}

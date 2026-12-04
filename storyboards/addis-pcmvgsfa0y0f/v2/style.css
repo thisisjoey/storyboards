@@ -30,11 +30,16 @@ h1{font-size:clamp(40px,5vw,62px);line-height:1.02;letter-spacing:-.025em;margin
 .card{border:1px solid var(--line);border-radius:16px;padding:18px 20px;background:var(--white)}
 .card h3{margin:0 0 6px;font-size:16px;font-weight:600;color:var(--muted);letter-spacing:0}
 .card p{margin:0;font-size:20px;line-height:1.45;color:var(--body)}
-.music{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:center;background:var(--paper);border-style:dashed;border-color:var(--line2)}
-.mplay{width:48px;height:48px;border-radius:50%;border:1px dashed var(--line2);background:var(--white);color:var(--dim);display:grid;place-items:center;grid-row:span 2;cursor:not-allowed}
-.mplay svg{width:18px;height:18px}
+.music{display:grid;gap:14px;background:var(--paper);border-style:dashed;border-color:var(--line2)}
 .music b{font-size:20px;font-weight:600}
-.music .mono{font-size:15px;color:var(--muted)}
+.mtrack{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;align-items:center}
+.mplay{width:48px;height:48px;border-radius:50%;border:1px solid var(--ink);background:var(--white);color:var(--ink);display:grid;place-items:center;grid-row:span 2;cursor:pointer}
+.mplay svg{width:18px;height:18px}
+.mplay.on{background:var(--ink);color:var(--white)}
+.mname{font-size:20px;font-weight:600;line-height:1.3}
+.mtrack .mono{font-size:15px;color:var(--muted)}
+.mtrack.sel .mono::after{content:" · plays with the cut"}
+.mnote{margin:0;font-size:15px;color:var(--muted)}
 
 /* player */
 .player{background:var(--ink);border-radius:18px;overflow:hidden;box-shadow:0 24px 60px rgba(10,10,10,.12)}
@@ -48,7 +53,6 @@ h1{font-size:clamp(40px,5vw,62px);line-height:1.02;letter-spacing:-.025em;margin
 .screen.playing .big{opacity:0}
 .screen.playing:hover .big,.screen.playing .big:focus-visible{opacity:.92}
 @media(hover:none){.screen.playing .big{opacity:0}}
-.ptag{position:absolute;left:14px;top:14px;font:500 14px/1 "JetBrains Mono",monospace;padding:8px 12px;border-radius:99px;background:rgba(10,10,10,.72);color:#fff;backdrop-filter:blur(6px)}
 .cap{padding:20px clamp(16px,2.4vw,28px) 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 20px;align-items:center;color:#fff}
 .cap .n{font:500 16px/1 "JetBrains Mono",monospace;color:var(--teal);white-space:nowrap}
 .cap .vo{font-size:clamp(20px,2vw,26px);font-weight:500;line-height:1.3;min-height:2.6em;display:flex;align-items:center}
@@ -99,25 +103,23 @@ main{padding-block:40px 24px}
 .lines{margin:0 0 20px;display:grid;gap:10px}
 .line{font-size:clamp(22px,2vw,27px);line-height:1.28;font-weight:500;letter-spacing:-.01em;margin:0}
 .line b{display:block;font:500 15px/1.4 "JetBrains Mono",monospace;color:var(--dim);letter-spacing:0;margin-bottom:2px}
+.moves{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:8px}
+.moves li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;line-height:1.45;color:var(--body)}
+.moves .t{font:500 14px/1.6 "JetBrains Mono",monospace;color:var(--dim);white-space:nowrap}
+.line.pause{font:500 15px/1.4 "JetBrains Mono",monospace;color:var(--dim);letter-spacing:0}
 .mv{margin:0 0 22px;color:var(--body)}
 .ref{margin:0}
 .clip{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#111}
 .clip video{width:100%;height:100%;object-fit:cover;display:block}
 .tag{position:absolute;left:10px;top:10px;font:500 14px/1 "JetBrains Mono",monospace;padding:7px 11px;border-radius:99px;background:rgba(10,10,10,.75);color:#fff;backdrop-filter:blur(6px)}
 .what{margin:10px 0 0;font-weight:500}
-.src{margin:4px 0 0;font:400 15px/1.5 "JetBrains Mono",monospace;color:var(--dim)}
-.lot{margin:18px 0 0}
-.lbox{aspect-ratio:16/9;border:1.5px dashed var(--line2);border-radius:14px;background:var(--white);display:grid;place-items:center;overflow:hidden}
-.lanim{width:62%;height:62%}
+.lbox{position:relative;aspect-ratio:16/9;border:1px solid var(--line);border-radius:14px;background:var(--white);display:grid;place-items:center;overflow:hidden}
+.lanim{width:86%;height:88%}
+.stage{position:absolute;inset:4% 0}
+.scn{position:absolute;inset:0;opacity:0;transition:opacity .25s cubic-bezier(.2,.7,.2,1)}
+.scn.on{opacity:1}
+.screen.scenes{background:var(--white)}
 .feel{margin:10px 0 0;font-weight:500}
-.lot .src a{color:var(--dim)}
-.web{list-style:none;margin:16px 0 0;padding:16px 0 0;border-top:1px solid var(--line);display:grid;gap:12px}
-.web .lbl{margin:0}
-.web a{font-weight:600;text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:4px}
-.web a:hover{text-decoration-color:var(--ink)}
-.web a::after{content:" ↗";font-weight:400;color:var(--dim)}
-.web span{color:var(--dim);font-size:16px;margin-left:6px}
-.web p{margin:2px 0 0;color:var(--body)}
 .from{font-weight:600;font-size:18px;color:var(--ink);background:none;border:0;padding:12px 0 0;cursor:pointer;min-height:44px;text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:4px}
 .from:hover{text-decoration-color:var(--ink)}
 .frames{display:grid;gap:16px}
@@ -125,6 +127,7 @@ main{padding-block:40px 24px}
 .slot{aspect-ratio:16/9;border-radius:14px;border:1.5px dashed var(--line2);background:repeating-linear-gradient(135deg,#fff 0 14px,var(--paper) 14px 15px);display:grid;place-items:center;text-align:center;color:var(--dim);padding:12px}
 .slot span{font:500 15px/1.5 "JetBrains Mono",monospace}
 .slot svg{width:30px;height:30px;display:block;margin:0 auto 8px;color:var(--line2)}
+.fimg{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:14px;border:1px solid var(--line);background:var(--paper)}
 figcaption{color:var(--muted);font-weight:500;margin-top:8px}
 figcaption b{color:var(--ink);font-weight:600;margin-right:8px;font-family:"JetBrains Mono",monospace;font-size:16px}
 
@@ -135,7 +138,6 @@ figcaption b{color:var(--ink);font-weight:600;margin-right:8px;font-family:"JetB
 .close-band p{margin:0;color:#c9ccd2;max-width:56ch}
 .close-band .tile{width:64px;height:64px;border-radius:6px;background:#fff}
 .close-band .tile svg{width:37px;height:37px}
-.close-band .cred{grid-column:1/-1;font-size:16px;color:#9aa0a8;max-width:none;margin-top:8px}
 
 /* loading screen */
 #loader{position:fixed;inset:0;z-index:50;background:var(--ink);color:#fff;display:grid;place-items:center;padding:24px;transition:opacity .6s cubic-bezier(.2,.7,.2,1),visibility .6s}

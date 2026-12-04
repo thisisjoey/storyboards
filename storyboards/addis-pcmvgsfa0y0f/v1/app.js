@@ -23,7 +23,20 @@ $('ldtitle').textContent = B.title;
 $('title').textContent = B.title;
 $('lede').textContent = B.lede;
 $('meta').textContent = 'Script and reference board · ' + B.version + ' · ' + B.date;
-$('music').textContent = B.music.status + ' · ' + B.music.note;
+/* music: every track plays on its own; the last one picked plays with the cut */
+const TR = B.music.tracks || [];
+const auds = TR.map(m => { const x = new Audio(m.file); x.preload = 'auto'; return x; });
+let sel = 0;
+const MP = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L7.5 3.64A1 1 0 0 0 6 4.5z"/></svg>';
+const MS = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4.5" width="4" height="15" rx="1"/><rect x="14" y="4.5" width="4" height="15" rx="1"/></svg>';
+$('music').innerHTML = '<b>Music</b>' + TR.map((m, i) => `<div class="mtrack"><button class="mplay" type="button" data-i="${i}"></button><span class="mname">${esc(m.name)}</span><span class="mono">${esc(m.by)} · ${m.bpm} BPM</span></div>`).join('') + `<p class="mnote">${esc(B.music.note)}</p>`;
+const mrows = [...document.querySelectorAll('.mtrack')], mbtns = mrows.map(r => r.querySelector('.mplay'));
+const msync = () => auds.forEach((x, i) => { const on = !x.paused; mbtns[i].innerHTML = on ? MS : MP; mbtns[i].classList.toggle('on', on); mrows[i].classList.toggle('sel', i === sel); mbtns[i].setAttribute('aria-label', (on ? 'Pause ' : 'Play ') + TR[i].name); });
+auds.forEach(x => ['play', 'pause', 'ended'].forEach(ev => x.addEventListener(ev, msync)));
+const mus = () => auds[sel];
+const musAt = x => { const m = mus(); if (m) try { m.currentTime = x; } catch (e) {} };
+mbtns.forEach((b, i) => b.onclick = () => { const x = auds[i]; if (!x.paused) { x.pause(); return; } auds.forEach(o => o !== x && o.pause()); sel = i; if (playing) musAt(t); x.play().catch(() => {}); msync(); });
+msync();
 
 /* boards */
 const web = s => s.web && s.web.length ? `<ul class="web"><li class="lbl">From outside</li>${s.web.map(w => `<li><a href="${esc(w.url)}" target="_blank" rel="noopener noreferrer">${esc(w.t)}</a><span>${esc(w.by)}</span><p>${esc(w.note)}</p></li>`).join('')}</ul>` : '';
@@ -101,9 +114,9 @@ function loop(now) {
 }
 const PLAY = '<path d="M6 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L7.5 3.64A1 1 0 0 0 6 4.5z"/>', PAUSE = '<rect x="6" y="4.5" width="4" height="15" rx="1"/><rect x="14" y="4.5" width="4" height="15" rx="1"/>';
 const setBtn = () => { const b = $('big'); b.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor">' + (playing ? PAUSE : PLAY) + '</svg>'; b.classList.toggle('pause', playing); b.setAttribute('aria-label', playing ? 'Pause the reference cut' : 'Play the reference cut'); b.closest('.screen').classList.toggle('playing', playing); };
-function play() { if (t >= TOTAL) t = 0; playing = true; setBtn(); const i = idx(t); show(i, t - SHOTS[i].start); last = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(loop); }
-function stop() { playing = false; setBtn(); vids.forEach(v => v.pause()); cancelAnimationFrame(raf); paint(); }
-function seek(i, go) { t = SHOTS[i].start; show(i, 0); paint(); if (!playing && go) play(); }
+function play() { if (t >= TOTAL) t = 0; playing = true; setBtn(); const i = idx(t); show(i, t - SHOTS[i].start); last = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(loop); if (mus()) { auds.forEach(o => o !== mus() && o.pause()); musAt(t); mus().play().catch(() => {}); } }
+function stop() { playing = false; setBtn(); vids.forEach(v => v.pause()); auds.forEach(o => o.pause()); cancelAnimationFrame(raf); paint(); }
+function seek(i, go) { t = SHOTS[i].start; show(i, 0); paint(); if (playing) musAt(t); if (!playing && go) play(); }
 $('big').onclick = e => { e.stopPropagation(); playing ? stop() : play(); };
 document.querySelector('#player .screen').addEventListener('click', () => playing ? stop() : play());
 track.onclick = e => { const b = e.target.closest('.tick'); if (b) seek(+b.dataset.i, true); };
