@@ -33,3 +33,4 @@ td:first-child{white-space:nowrap}
 @media print{html,body{background:#fff}main{padding:0;gap:0}.page{box-shadow:none;break-after:page}}
 .lbl{margin:28px 0 8px;font-size:17px}
 .after{margin-bottom:20px}
+mark{background:#f6e3a1;color:inherit;padding:2px 4px;border-radius:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
