@@ -7,7 +7,7 @@ main{padding:40px 16px 64px;display:grid;justify-items:center;gap:24px}
 .logo img{height:15px;width:auto;display:block}
 h1,h2{font-family:var(--hf-display);font-weight:600;letter-spacing:-.01em;margin:0}
 h1{font-size:28px;line-height:1.25;margin-bottom:6px}
-h2{font-size:18px;margin-bottom:12px}
+h2{font-size:22px;margin-bottom:14px}
 header{margin-bottom:44px}
 section{margin-bottom:36px}
 p{margin:0 0 10px}
