@@ -31,3 +31,4 @@ td:first-child{white-space:nowrap}
   td:first-child{white-space:normal}
 }
 @media print{html,body{background:#fff}main{padding:0;gap:0}.page{box-shadow:none;break-after:page}}
+.gapt{margin-top:24px}
