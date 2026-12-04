@@ -7,8 +7,8 @@ window.BOARD = {
   version: "v1",
   title: "Four days for a simple yes",
   date: "3 December 2026",
-  lede: "A 70 second film told in chat messages. No voiceover. Press play for a rough cut of the references, or scroll through every shot.",
-  music: { note: "Epidemic Sound. Play a track on its own, or press play on the cut and the last track you picked plays with it.", tracks: [
+  lede: "A 70 second film told in chat messages. No voiceover.",
+  music: { note: "Epidemic Sound.", tracks: [
     { name: "Problem Solver", by: "Auxjack", bpm: 88, file: "assets/music-problem-solver.mp3" },
     { name: "Red Lights", by: "Lvly", bpm: 110, file: "assets/music-red-lights.mp3" }
   ] },

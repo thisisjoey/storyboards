@@ -11,8 +11,8 @@ window.BOARD = {
   version: "v2",
   title: "Four days for a simple yes",
   date: "3 December 2026",
-  lede: "A film of about a minute, told by one narrator in nine beats. Each beat has its own pace. Each shot has an animated scene for its feeling. Press play for a rough cut of the scenes, timed to the voiceover, with the music. Or scroll through every shot.",
-  music: { note: "Epidemic Sound. Play a track on its own, or press play on the cut and the last track you picked plays with it. The music cuts out at the hard stop in shot 12, as the script asks.", tracks: [
+  lede: "A film of about a minute, told by one narrator in nine beats. Each beat has its own pace. Each shot has an animated scene for its feeling.",
+  music: { note: "Epidemic Sound. The music cuts out at the hard stop in shot 12, as the script asks.", tracks: [
     { name: "Red Lights", by: "Lvly", bpm: 110, file: "assets/music-red-lights.mp3" },
     { name: "Problem Solver", by: "Auxjack", bpm: 88, file: "assets/music-problem-solver.mp3" }
   ] },
