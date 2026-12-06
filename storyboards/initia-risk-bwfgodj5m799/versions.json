@@ -1,6 +1,7 @@
 {
   "client": "Initia Risk",
   "versions": [
-    {"id": "v1", "date": "2026-12-06", "note": "Script and storyboard"}
+    {"id": "v1", "date": "2026-12-06", "note": "Script and storyboard"},
+    {"id": "v2", "date": "2026-12-06", "note": "Product screens from the live product"}
   ]
 }
