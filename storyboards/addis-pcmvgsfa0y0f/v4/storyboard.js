@@ -27,7 +27,7 @@ window.BOARD = {
     { k: "Beat 2 · The ask", h: "Fifty pieces by Friday", p: "Pacing to come.", day: -1, wpm: 150 },
     { k: "Beat 3 · The noise", h: "Lost in WhatsApp", p: "Pacing to come.", day: -1, wpm: 150 },
     { k: "Beat 4 · The problem", h: "Hard to manage", p: "Pacing to come.", day: -1, wpm: 150 },
-    { k: "Beat 5 · The cost", h: "They’ll ask someone else", p: "Pacing to come.", day: -1, wpm: 150 },
+    { k: "Beat 5 · The cost", h: "They’ll find another vendor", p: "Pacing to come.", day: -1, wpm: 150 },
     { k: "Beat 6 · What if", h: "A chief of staff", p: "Pacing to come.", day: -1, wpm: 150 },
     { k: "Beat 7 · Reveal", h: "Addis", p: "Pacing to come.", day: -1, wpm: 150 }
   ],
@@ -63,7 +63,7 @@ window.BOARD = {
     "09": {"feel": "Still waiting: asleep at the desk.", "anims": [
       {"file": "assets/lottie/09-e1.json", "t": "Asleep at the desk", "url": "https://lottiefiles.com/animations/young-man-asleep-in-front-of-a-computer-DDXmitAoae"},
       {"file": "assets/lottie/09-e2.json", "t": "Dozed off in the chair", "url": "https://lottiefiles.com/animations/girl-relaxing-while-error-404-ezEg1TXxm6"}]},
-    "11": {"feel": "Deal done, with someone else.", "anims": [
+    "11": {"feel": "Deal done, with another vendor.", "anims": [
       {"file": "assets/lottie/11-e1.json", "t": "Deal done", "url": "https://lottiefiles.com/animations/deal-done-clients-VLGd0Dvile"}]},
     "12": {"feel": "Six arms, calmly; calm grows back.", "anims": [
       {"file": "assets/lottie/12-e1.json", "t": "Six arms, calmly", "url": "https://lottiefiles.com/animations/multitasking-woman-cXemV9hnxc"},
@@ -77,10 +77,10 @@ window.BOARD = {
   },
   shots: [
     /* Beat 1 · Hook */
-    { a: 0, lines: [[null, "Right now, someone is waiting on a reply from you,"]], built: true,
+    { a: 0, lines: [[null, "You run your business on WhatsApp, and right now, someone on it is waiting on a reply from you,"]], built: true,
       moves: [[0, 1.85, "Asha Traders’ WhatsApp Business notification turns in and settles square to camera"],
               [1, 1.85, "The light slides off her avatar as it lands: the customer, hands on hips"],
-              [1.85, 4, "Holds on the message. In the avatar she puts a hand to her head: still waiting"]],
+              [1.85, 7.85, "Holds on the message. In the avatar she puts a hand to her head: still waiting"]],
       fa: "A WhatsApp message lands from a customer", fb: "“Can you do 50 pieces by Friday?” It waits",
       ma: "assets/01a.jpg", mb: "assets/01b.jpg", rv: "assets/01ref.mp4", more: [],
       ref: { f: "09", name: "Grammarly", scene: "S01", win: "2.5–4.4s, the notification card turns in and settles" } },
@@ -95,12 +95,12 @@ window.BOARD = {
       ref: { f: "09", name: "Grammarly", scene: "S01–S02", win: "5.9–6.7s, the push-in on the card and its “now” stamp" } },
 
     /* Beat 2 · The ask */
-    { a: 1, lines: [[null, "They want fifty pieces by Friday,"]], built: true,
+    { a: 1, lines: [[null, "They need fifty pieces by this Friday,"]], built: true,
       moves: [[0, 1.2, "The camera drifts back over Asha Traders’ chat, tilted away; “50 pieces” and “Friday” stand up off her faded message (reference 13.9–15.1 s)"],
               [0.05, 0.4, "A teal underline grows out from the centre of “50 pieces”"],
               [0.15, 0.55, "Then one under “Friday”"],
               [0.2, 1.35, "Below the bubble, her sticker: question marks burst over her head"],
-              [1.2, 2.65, "Holds on the two asks, underlined"]],
+              [1.2, 3.05, "Holds on the two asks, underlined"]],
       fa: "Close on the customer’s message, and her sticker", fb: "“50 pieces” and “Friday” are underlined",
       ma: "assets/03a.jpg", mb: "assets/03b.jpg", rv: "assets/03ref.mp4", more: ["assets/03r1.jpg"],
       ref: { f: "09", name: "Grammarly", scene: "S04", win: "13.9–15.1s, key phrases in the message get underlined" } },
@@ -125,12 +125,12 @@ window.BOARD = {
       ma: "assets/05a.jpg", mb: "assets/05b.jpg", rv: "assets/05ref.mp4", more: [],
       ref: { f: "05", name: "Google Vids", scene: "S13–S14", win: "41.3–43.0s, one list row close up, and the whole list (played close to wide)" } },
 
-    { a: 2, lines: [[null, "So their message landed between a supplier, the staff group, and forty good-mornings,"]], built: true,
+    { a: 2, lines: [[null, "So their message landed between a supplier, the staff group, and forty good-mornings from family,"]], built: true,
       moves: [[0, 0.3, "A supplier, Ravi Fabrics, lands on top and takes the focus; the customer’s message slides down and fades"],
               [0.45, 0.75, "The staff group lands on top of it"],
               [0.9, 4.6, "Good-mornings keep landing, about one every 0.45 s (the reference’s pace): Sunrise Society, then the family group with 40 unread"],
               [1.2, 4.6, "In the strip on the left, he stares at his phone as the alerts pile up around him"],
-              [4.6, 5.45, "Holds on the family group’s 40 good-mornings; Asha Traders sits below, faded, still unread"]],
+              [4.6, 6.25, "Holds on the family group’s 40 good-mornings; Asha Traders sits below, faded, still unread"]],
       fa: "New chats land on top: a supplier, the staff group", fb: "Forty good-mornings push the customer down the list",
       ma: "assets/06a.jpg", mb: "assets/06b.jpg", rv: "assets/06ref.mp4", more: ["assets/06r1.jpg", "assets/06r2.jpg"],
       ref: { f: "05", name: "Google Vids", scene: "S18", win: "51.2–52.5s, a thread where each new message pushes the last one down" } },
@@ -170,14 +170,14 @@ window.BOARD = {
       ma: "assets/10a.jpg", mb: "assets/10b.jpg", rv: "assets/10ref.mp4", more: [],
       ref: { f: "08", name: "Wix Harmony", scene: "S25", win: "59.0–59.5s, a strip of cards slides and the cursor lands on one" } },
 
-    { a: 4, lines: [[null, "so soon, they’ll ask someone else."]], built: true,
+    { a: 4, lines: [[null, "so soon, they’ll find another vendor."]], built: true,
       moves: [[0, 0.45, "The customer’s own chat list. Your business sits at the bottom: your question, two grey ticks, Monday"],
               [0.45, 0.7, "Fast push in onto the second row, Noor Garments, as the hand cursor comes in"],
               [0.7, 0.95, "The hand presses Noor’s picture; the circle dips"],
               [0.95, 1.15, "The circle returns to full size and the picture plays on: they shake hands, its tick draws"],
               [1.15, 1.65, "The hand moves off downward"],
-              [1.65, 2.65, "Holds on Noor Garments: “Yes, by Friday.” The deal is done, with someone else"]],
-      fa: "The customer’s own chat list; you are at the bottom, unread since Monday", fb: "They pick another supplier, and the deal is done",
+              [1.65, 2.65, "Holds on Noor Garments: “Yes, by Friday.” The deal is done, with another vendor"]],
+      fa: "The customer’s own chat list; you are at the bottom, unread since Monday", fb: "They pick another vendor, and the deal is done",
       ma: "assets/11a.jpg", mb: "assets/11b.jpg", rv: "assets/11ref.mp4", more: [],
       ref: { f: "05", name: "Google Vids", scene: "S13–S15", win: "42.5–44.7s, the cursor moves down the list and picks a different row" } },
 
@@ -193,7 +193,7 @@ window.BOARD = {
       ma: "assets/12a.jpg", mb: "assets/12b.jpg", rv: "assets/12ref.mp4", more: [],
       ref: { f: "02", name: "Backboard", scene: "S17", win: "53.7–56.1s, one source becomes three labelled sources, joined to a hub" } },
 
-    { a: 5, lines: [[null, "What if you had a chief of staff that read your WhatsApp,"]], built: true,
+    { a: 5, lines: [[null, "What if you had a chief of staff for your WhatsApp Business,"]], built: true,
       moves: [[0, 1.9, "Holds on the Addis desktop app with the owner’s WhatsApp Business inside: every chat in one list, Asha Traders sixth (10:14, unread). In the picture slot a giant hand holds someone at rest (13-e1)"],
               [1.9, 2.25, "Pushes in toward the chat list (reference move 25.24–25.60s)"],
               [2.25, 2.85, "Cut: every element boxed and tagged; Asha Traders’ chat is picked out with the ink selection box, tagged Customer, “Can you do 50 pieces by Friday?” open (reference 25.64–26.24s)"],
@@ -203,11 +203,11 @@ window.BOARD = {
       ma: "assets/13a.jpg", mb: "assets/13b.jpg", rv: "assets/13ref.mp4", more: ["assets/13r1.jpg", "assets/13r2.jpg"],
       ref: { f: "08", name: "Wix Harmony", scene: "S08", win: "25.6–26.3s, from the whole page to one item picked out with a selection box and actions" } },
 
-    { a: 5, lines: [[null, "and gave you your daily updates?"]], built: true,
+    { a: 5, lines: [[null, "one that reads every chat and gives you your daily update?"]], built: true,
       moves: [[0, 0.7, "Close on the update as its lines sweep in and land one under another: Courier, Payments, Ravi Fabrics, Shop staff, Meena Stores"],
               [0.8, 1.1, "The camera pulls back to the whole card: Asha Traders’ line comes into view at the top, and the tea moment and calm among the noise appear in the open space either side"],
               [1.1, 1.5, "The card settles; the cursor comes in and rests on “Reply to Asha”"],
-              [1.5, 2.65, "Holds on the whole update, “50 pieces by Friday. Needs your yes.” at the top"]],
+              [1.5, 4.65, "Holds on the whole update, “50 pieces by Friday. Needs your yes.” at the top"]],
       fa: "Your daily update builds, line by line", fb: "At the top: “50 pieces by Friday. Needs your yes.”",
       ma: "assets/14a.jpg", mb: "assets/14b.jpg", rv: "assets/14ref.mp4", more: [],
       ref: { f: "05", name: "Google Vids", scene: "S05", win: "15.5–17.3s, a list card builds row by row and settles with its button" } },

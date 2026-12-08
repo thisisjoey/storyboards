@@ -67,7 +67,7 @@ const board = s => `<article class="shot" id="shot-${s.n}">
     <div class="how">
       <div class="lbl"><span>How it moves</span><span class="mono">${sec(s.dur)}</span></div>
       ${timeline(s)}
-      <ol class="moves">${(s.moves || []).length ? s.moves.map(m => `<li class="${isHold(m) ? 'hold' : ''}"><span class="t">${tsec(m[0])}–${tsec(m[1])}s</span><span>${esc(m[2])}</span></li>`).join('') : '<li><span class="t">—</span><span>To come</span></li>'}</ol>
+      <ol class="moves">${(s.moves || []).length ? s.moves.map(m => `<li class="${isHold(m) ? 'hold' : ''}"><span class="t">${tsec(m[0])}–${tsec(m[1])}s</span><span>${esc(m[2])}</span></li>`).join('') : '<li><span>Moves to come</span></li>'}</ol>
     </div>
     ${s.lottie ? `<figure class="feel">
       <div class="lbl"><span>The feeling</span></div>
