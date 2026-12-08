@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Addis · Script and reference board · Holly Films</title>
+  <link rel="icon" href="/_brand/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/_brand/favicon-32x32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/_brand/apple-touch-icon.png">
+  <link rel="stylesheet" href="/_brand/brand.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="comments.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="gl" viewBox="0 0 24 24"><path d="M3 21 L12 3 L21 21" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+
+  <div id="loader" role="status" aria-live="polite">
+    <div class="ld">
+      <div class="g" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21 L12 3 L21 21" fill="none" stroke="#0a0a0a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h2 id="ldtitle"></h2>
+      <p>Loading the scenes.</p>
+      <div class="bar"><b id="ldbar"></b></div>
+      <div class="count"><span id="ldtxt">Loading</span><span id="ldpct">0%</span></div>
+      <div class="by"><span>A storyboard by</span><div class="hf"><img src="/_brand/logo-mark-dark.svg" alt=""><img src="/_brand/logo-wordmark-dark.svg" alt="Holly Films"></div></div>
+    </div>
+  </div>
+
+  <header class="hf-nav">
+    <a class="hf-logo" href="https://hollyfilms.com" aria-label="Holly Films">
+      <img src="/_brand/logo-mark-dark.svg" alt="">
+      <img src="/_brand/logo-wordmark-dark.svg" alt="Holly Films">
+    </a>
+    <a class="hf-nav-link" href="../">All versions</a>
+  </header>
+
+  <section class="band hero">
+    <div class="wrap">
+      <div class="top">
+        <div class="brand"><span class="tile"><svg style="color:#fff"><use href="#gl"/></svg></span><span class="word">Addis</span></div>
+        <div class="meta" id="meta"></div>
+      </div>
+      <div class="intro">
+        <div>
+          <h1 id="title"></h1>
+          <p class="lede" id="lede"></p>
+        </div>
+        <div class="side">
+          <div class="card">
+            <h3>About the scenes</h3>
+            <p>Each scene comes from LottieFiles and shows the feeling of the beat. The colours are the creators'. The film itself stays Addis: white, ink and one teal accent.</p>
+          </div>
+          <div class="card music" id="music"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="index band" aria-label="Shots">
+    <div class="wrap">
+      <a class="now" id="now" href="#act-1"></a>
+      <div class="chips" id="chips"></div>
+    </div>
+  </nav>
+
+  <main class="band"><div class="wrap" id="acts"></div></main>
+
+  <footer class="band close-band">
+    <div class="wrap">
+      <span class="tile" aria-hidden="true"><svg style="color:#0a0a0a"><use href="#gl"/></svg></span>
+    </div>
+  </footer>
+
+  <script src="assets/lottie/lottie.min.js"></script>
+  <script src="storyboard.js"></script>
+  <script src="app.js"></script>
+  <script src="comments.js"></script>
+</body>
+</html>

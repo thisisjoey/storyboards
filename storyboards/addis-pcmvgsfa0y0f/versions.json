@@ -3,6 +3,7 @@
   "versions": [
     {"id": "v1", "date": "2026-12-03", "note": "Script and reference board"},
     {"id": "v2", "date": "2026-12-03", "note": "Lottie alternates that carry each beat's emotion"},
-    {"id": "v3", "date": "2026-12-04", "note": "New script: WhatsApp for work"}
+    {"id": "v3", "date": "2026-12-04", "note": "New script: WhatsApp for work"},
+    {"id": "v4", "date": "2026-12-07", "note": "Copy of v3"}
   ]
 }

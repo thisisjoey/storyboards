@@ -1,0 +1,72 @@
+/* Board comments: the panel on the right, highlighted text, the select-to-comment button. */
+:root{--cw:380px}
+#cbar{position:fixed;top:0;right:0;bottom:0;width:var(--cw);z-index:30;background:#fff;border-left:1px solid var(--line);display:flex;flex-direction:column;font-size:16px;line-height:1.45;color:var(--ink)}
+@media(min-width:1100px){body.has-comments{padding-right:var(--cw)}#cfab,.cb-x{display:none}}
+@media(max-width:1099px){
+  #cbar{width:min(420px,92vw);transform:translateX(102%);transition:transform .35s var(--ease);box-shadow:-18px 0 40px rgba(10,10,10,.12)}
+  body.cbar-open #cbar{transform:none}
+}
+.cb-head{display:flex;align-items:center;gap:10px;min-height:var(--nav);padding:12px 20px;border-bottom:1px solid var(--line)}
+.cb-head h2{margin:0;flex:1;display:flex;align-items:center;gap:10px;font-size:20px;font-weight:600;letter-spacing:-.01em}
+.cb-n{font:500 13px/1 "JetBrains Mono",monospace;background:var(--paper);color:var(--muted);padding:5px 7px;border-radius:6px}
+.cb-x{border:0;background:none;font-size:28px;line-height:1;padding:0 4px;cursor:pointer;color:var(--muted)}
+.cb-list{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:14px 14px 24px}
+.cb-empty{margin:4px 6px;color:var(--muted);font-size:15px}
+
+.ct{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px;background:#fff}
+.ct-q{display:block;width:100%;margin:0 0 10px;padding:0 0 0 10px;border:0;border-left:3px solid #f2c94c;background:none;text-align:left;color:var(--body);font-size:15px;line-height:1.4;cursor:pointer;overflow-wrap:anywhere}
+.ct-q span{display:block;margin-bottom:3px;font:500 12px/1.3 "JetBrains Mono",monospace;letter-spacing:.04em;text-transform:uppercase;color:var(--dim)}
+.ct-q:hover:not(:disabled){color:var(--ink)}
+.ct-q.gen,.ct-q.lost{border-left-color:var(--line2);cursor:default}
+.ct-q.lost{opacity:.65}
+.ci{border-radius:8px}
+.ci-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.ci-h b{font-weight:600}
+.ci.mine > .ci-h b{color:var(--muted);font-weight:500}
+.ci-h time{font-size:13px;color:var(--dim)}
+.ci-t{margin:3px 0 6px;overflow-wrap:anywhere}
+.ci-a{display:flex;gap:14px}
+.ci-a button{border:0;background:none;padding:0;font-size:14px;font-weight:500;color:var(--muted);cursor:pointer}
+.ci-a button:hover{color:var(--ink);text-decoration:underline}
+.ci-k{display:grid;gap:12px;margin:12px 0 0 2px;padding-left:12px;border-left:2px solid var(--line)}
+.ci-k.flat{margin-left:0;padding-left:0;border-left:0}
+.ci.flash{animation:cflash 1.6s var(--ease)}
+@keyframes cflash{from{background:#fff1b8;box-shadow:0 0 0 6px #fff1b8}to{background:transparent;box-shadow:0 0 0 6px transparent}}
+
+.cf textarea{display:block;width:100%;font:inherit;font-size:16px;line-height:1.4;color:var(--ink);background:#fff;border:1px solid var(--line2);border-radius:12px;padding:10px 12px;resize:none;overflow-y:auto}
+.cf textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.cf-in{display:grid;gap:8px;margin-top:10px}
+.cf-in textarea{min-height:64px}
+.cf-b{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cf-b button{border:1px solid var(--line2);background:#fff;border-radius:999px;padding:6px 15px;font-size:15px;font-weight:500;cursor:pointer}
+.cf-b .cf-go{background:var(--ink);border-color:var(--ink);color:#fff}
+.cf button:disabled{opacity:.5;cursor:default}
+
+/* the box at the bottom: always open, write and post */
+.cb-foot{border-top:1px solid var(--line);padding:12px 14px 14px;background:#fff}
+.cf-main{display:flex;align-items:flex-end;gap:8px}
+.cf-main textarea{flex:1;min-height:46px;border-radius:23px;padding:12px 16px}
+.cf-main .cf-go{flex:none;width:46px;height:46px;display:grid;place-items:center;border:0;border-radius:50%;background:var(--ink);color:#fff;cursor:pointer}
+.cf-main .cf-go svg{width:20px;height:20px}
+.cb-quote{display:flex;align-items:flex-start;gap:8px;margin-bottom:10px;padding:8px 6px 8px 12px;border-left:3px solid #f2c94c;background:var(--paper);border-radius:0 10px 10px 0;font-size:15px;line-height:1.4;color:var(--body)}
+.cb-quote[hidden]{display:none}
+.cb-quote div{flex:1;overflow-wrap:anywhere}
+.cb-quote span{display:block;margin-bottom:2px;font:500 12px/1.3 "JetBrains Mono",monospace;letter-spacing:.04em;text-transform:uppercase;color:var(--dim)}
+.cb-quote button{border:0;background:none;font-size:22px;line-height:1;padding:0 6px;color:var(--muted);cursor:pointer}
+.cb-foot .cf-err:not(:empty){display:block;margin-top:6px}
+.cf-err{font-size:14px;color:#c0392b}
+
+mark.cmark{background:#fff1b8;color:inherit;border-radius:2px;box-shadow:0 2px 0 #f2c94c;cursor:pointer;transition:background .2s}
+mark.cmark mark.cmark{background:#ffe48a}
+mark.cmark.on,mark.cmark:hover{background:#ffd95a}
+mark.cmark.pending{background:#ffe48a;cursor:default}
+mark.cmark.pulse{animation:cpulse 1.4s var(--ease)}
+@keyframes cpulse{0%,40%{background:#ffd23f}100%{background:#fff1b8}}
+
+#cpop{position:fixed;z-index:40;display:flex;align-items:center;gap:7px;border:0;border-radius:999px;padding:9px 15px;background:var(--ink);color:#fff;font-size:15px;font-weight:500;cursor:pointer;box-shadow:0 8px 24px rgba(10,10,10,.2)}
+#cpop[hidden]{display:none}
+#cpop svg{width:16px;height:16px}
+#cfab{position:fixed;right:16px;bottom:16px;z-index:29;display:flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:12px 18px;background:var(--ink);color:#fff;font-size:16px;font-weight:500;cursor:pointer;box-shadow:0 8px 24px rgba(10,10,10,.2)}
+#cfab span{font:500 13px/1 "JetBrains Mono",monospace;background:rgba(255,255,255,.16);padding:4px 6px;border-radius:6px}
+body.cbar-open #cfab{display:none}
+@media(prefers-reduced-motion:reduce){#cbar{transition:none}.ci.flash,mark.cmark.pulse{animation:none}}
