@@ -162,10 +162,10 @@ window.BOARD = {
       ma: "assets/09a.jpg", mb: "assets/09b.jpg", rv: "assets/09ref.mp4", more: ["assets/09r1.jpg"],
       ref: { f: "02", name: "Backboard", scene: "S03", win: "8.4–9.7s, the clock’s hands sweep over the waiting threads" } },
 
-    { a: 4, lines: [[null, "But a Friday deadline can’t wait past Wednesday,"]], built: true,
+    { a: 4, lines: [[null, "To ship fifty pieces on Friday, they need your commitment on Wednesday,"]], built: true,
       moves: [[0, 1.95, "The working week as a strip of cards over the WhatsApp chat, with Asha Traders’ “Can you do 50 pieces by Friday?” above it. The pointer rests on Friday, the black card: “50 pieces due”"],
               [1.95, 2.75, "The strip slides one day to the right (Monday comes in from the left) while the pointer drifts left across Thursday, the red card: “Too late”"],
-              [2.75, 3.45, "The pointer lands on Wednesday, the one teal card: “Last day for a yes”. Holds"]],
+              [2.75, 5.05, "The pointer lands on Wednesday, the one teal card: “Last day for a yes”. Holds"]],
       fa: "The week, laid out day by day", fb: "Wednesday is the last day for a yes",
       ma: "assets/10a.jpg", mb: "assets/10b.jpg", rv: "assets/10ref.mp4", more: [],
       ref: { f: "08", name: "Wix Harmony", scene: "S25", win: "59.0–59.5s, a strip of cards slides and the cursor lands on one" } },
