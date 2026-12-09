@@ -3,6 +3,7 @@
   "versions": [
     {"id": "v1", "date": "2026-12-06", "note": "Script and storyboard"},
     {"id": "v2", "date": "2026-12-06", "note": "Product screens from the live product"},
-    {"id": "v3", "date": "2026-12-07", "note": "Fresh captures from the live product, 7 Dec"}
+    {"id": "v3", "date": "2026-12-07", "note": "Fresh captures from the live product, 7 Dec"},
+    {"id": "v4", "date": "2026-12-09", "note": "Client script (Initia named from shot 09), roles ring on shot 01, client logos, light gradients with one navy beat, fewer pills and no uppercase, a simpler close, sound and delivery section"}
   ]
 }
