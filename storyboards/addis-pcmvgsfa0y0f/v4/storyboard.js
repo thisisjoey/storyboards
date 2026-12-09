@@ -213,11 +213,11 @@ window.BOARD = {
       ref: { f: "05", name: "Google Vids", scene: "S05", win: "15.5–17.3s, a list card builds row by row and settles with its button" } },
 
     /* Beat 7 · Reveal */
-    { a: 6, lines: [[null, "Addis. WhatsApp for work. Coming soon."]], built: true,
+    { a: 6, lines: [[null, "Addis. WhatsApp for work. Live now."]], built: true,
       moves: [[0, 1.14, "The Addis lockup settles as “WhatsApp for work.” types in under it"],
-              [0.27, 1.14, "The teal “Coming soon” pill flips in under the line and lands"],
-              [1.14, 2.65, "Holds on Addis, WhatsApp for work, Coming soon"]],
-      fa: "Addis. WhatsApp for work.", fb: "Coming soon",
+              [0.27, 1.14, "The teal “Live now” pill flips in under the line and lands"],
+              [1.14, 2.65, "Holds on Addis, WhatsApp for work, Live now"]],
+      fa: "Addis. WhatsApp for work.", fb: "Live now",
       ma: "assets/15a.jpg", mb: "assets/15b.jpg", rv: "assets/15ref.mp4", more: ["assets/15r1.jpg"],
       ref: { f: "02", name: "Backboard", scene: "S20", win: "66.2–69.0s, the logo settles, then its line and a pill appear under it" } }
   ]
