@@ -15,9 +15,9 @@ window.BOARD = {
   version: "v1",
   title: "The Corporate Finance Autopilot",
   date: "14 December 2026",
-  lede: "Ten shots, 47.5 seconds. On each shot the reference move loops on the left and our animation of it plays on the right, with its four key frames below. Every word on screen comes from assiduous.tech or your product.",
-  about: "The reference loops are short excerpts from Google and Claude launch films, used only to show the move and its finish. They won’t appear in the film. Your screens are rebuilt as sharp type, in the references’ ice and cobalt, with Assiduous red kept for the mark.",
-  music: { note: "Music and voiceover to come.", tracks: [] },
+  lede: "Ten shots, 47.5 seconds. The reference move on the left, our animation on the right.",
+  about: "Clips from Google and Claude launch films, there only to show the motion. They won’t be in the film.",
+  music: { note: "To come.", tracks: [] },
   acts: [
     { k: "Beat 1", h: "Meet Assiduous", p: "The wordmark opens into the Assiduous cycle, then the headline from your site." },
     { k: "Beat 2", h: "Funding readiness", p: "Your promise typed out large, then the data room behind it." },
@@ -26,7 +26,7 @@ window.BOARD = {
   ],
   shots: [
     /* Beat 1 */
-    { a: 0, hold: 5, lines: [["On screen", "Assiduous opens into Assess, Discover, Plan & Commit, Execute, Measure, Report and Transact."]],
+    { a: 0, hold: 5, how: "The mark splits the wordmark and the cycle steps push it apart.", lines: [["On screen", "Assess, Discover, Plan & Commit, Execute, Measure, Report, Transact"]],
       moves: [[0, 0.8, "The Assiduous lockup on pale ice, the camera already easing in"],
               [0.7, 1.1, "The tagline fades away"],
               [0.8, 1.53, "The mark lifts out and lands between ASSI and DUOUS as the halves part: 22 frames on the Gemini split curve, cubic-bezier(.7,.1,.3,1), the letters smearing sideways as they travel"],
@@ -41,7 +41,7 @@ window.BOARD = {
       ref: { name: "Google, Welcome to the Gemini era", win: "Chips push the wordmark apart in eased steps" },
       src: [{ img: "assets/src/cycle.jpg", cap: "The Assiduous cycle" }, { img: "assets/src/office.jpg", cap: "Office photo from your site" }] },
 
-    { a: 0, hold: 4.5, lines: [["On screen", "Meet your corporate finance autopilot."]],
+    { a: 0, hold: 4.5, how: "The pill snaps big, is clicked, and the menu opens on Funding Ready.", lines: [["On screen", "Meet your corporate finance autopilot."]],
       moves: [[0.1, 0.62, "Meet your, then the glass pill holding the mark, rise into place"],
               [0.6, 1.25, "corporate finance autopilot types on in the blue gradient, quicker as it goes"],
               [1.25, 2.05, "Holds on the line while the camera drifts in"],
@@ -58,7 +58,7 @@ window.BOARD = {
       ref: { name: "Google Vids", win: "The glass button grows, is pressed and opens its menu" } },
 
     /* Beat 2 */
-    { a: 1, hold: 5, lines: [["On screen", "Automate your journey to funding readiness."]],
+    { a: 1, hold: 5, how: "The line types out huge, then a financial model drops into the pill.", lines: [["On screen", "Automate your journey to funding readiness."]],
       moves: [[0.15, 2.05, "The line types across the frame at 215 px, faster as it goes, the camera riding the caret"],
               [2.08, 2.55, "The line slides to centre funding readiness and the first words fade"],
               [2.6, 3.18, "Hard cut to the line in a glass pill, with file glyphs arriving at three depths: far and small, sharp in the middle, near and blurred"],
@@ -71,7 +71,7 @@ window.BOARD = {
       more: ["assets/03a.jpg", "assets/03b.jpg", "assets/03c.jpg", "assets/03d.jpg"], keys: [0.9, 2.58, 3.4, 4.85],
       ref: { name: "Google Vids", win: "A giant prompt types out, then a file is dragged into it" } },
 
-    { a: 1, hold: 5, lines: [["On screen", "Virtual data room."]],
+    { a: 1, hold: 5, how: "The data room folder is clicked and its contents read in.", lines: [["On screen", "Virtual data room."]],
       moves: [[0, 0.85, "Folders at 663 px, the middle one named Virtual data room; the hand comes in"],
               [0.95, 1.36, "Press and release on the Claude button curve; a grey tile comes up behind the folder and its name turns into a blue label"],
               [1.45, 2.3, "The camera pushes in to 1.85x"],
@@ -84,7 +84,7 @@ window.BOARD = {
       ref: { name: "Claude for everyday work", win: "A folder is picked and its files are read" } },
 
     /* Beat 3 */
-    { a: 2, hold: 4.5, lines: [["On screen", "How it works: Assess, Discover, Plan & Commit, Execute; measure; report, Transact."]],
+    { a: 2, hold: 4.5, how: "Each step ticks off as the camera moves down the list.", lines: [["On screen", "How it works"]],
       moves: [[0, 0.55, "How it works, step 1: a blue arc runs round the numeral beside Assess"],
               [0.55, 1.35, "Assess closes to a blue tick and strikes through; the camera moves down to Discover"],
               [1.35, 2.2, "Plan & Commit"],
@@ -96,7 +96,7 @@ window.BOARD = {
       ref: { name: "Claude for everyday work", win: "The progress list ticks itself off" },
       src: [{ img: "assets/src/cycle.jpg", cap: "The five steps, from your site" }] },
 
-    { a: 2, hold: 4.5, lines: [["On screen", "LTM EBITDA €203,121, up 14% vs last month."]],
+    { a: 2, hold: 4.5, how: "The camera pans to LTM EBITDA and the figure lifts out.", lines: [["On screen", "LTM EBITDA €203,121, up 14% vs last month."]],
       moves: [[0, 0.25, "Full bleed on the Reporting Canvas, rebuilt as sharp type"],
               [0.25, 1.4, "The camera pans from LTM Sales, €721,987, to LTM EBITDA, focus following it"],
               [1.15, 1.5, "A 4 px blue outline draws round LTM EBITDA"],
@@ -110,7 +110,7 @@ window.BOARD = {
       ref: { name: "Claude for everyday work", win: "A spreadsheet held in macro" },
       src: [{ img: "assets/src/canvas-flat.jpg", cap: "Assiduous Reporting Canvas" }] },
 
-    { a: 2, hold: 4.5, lines: [["On screen", "Growth Capital."]],
+    { a: 2, hold: 4.5, how: "Growth Capital is picked, then pressed and ticked in close up.", lines: [["On screen", "Growth Capital."]],
       moves: [[0, 1.45, "The Strategic Options list for Fast Cycle Ltd., rebuilt from the product screen; the camera eases onto option 3"],
               [0.35, 1.05, "The hand arrives on Growth Capital"],
               [1.0, 1.38, "The button turns cobalt and dips as it is pressed"],
@@ -125,7 +125,7 @@ window.BOARD = {
       src: [{ img: "assets/src/options-flat.jpg", cap: "Strategic Options Analysis" }] },
 
     /* Beat 4 */
-    { a: 3, hold: 5, lines: [["On screen", "Assiduous has changed how we think strategically about our business."]],
+    { a: 3, hold: 5, how: "Four client quotes stack up and rise.", lines: [["On screen", "Assiduous has changed how we think strategically about our business."]],
       moves: [[0.25, 0.65, "Andy Byrne’s words arrive as a bubble beside his photo"],
               [1.35, 1.75, "Leo Mac Canna’s lands under it and the stack rises on the Claude curve, cubic-bezier(0,.75,.6,1)"],
               [2.45, 2.85, "Professor Lokesh Joshi’s"],
@@ -138,7 +138,7 @@ window.BOARD = {
       src: [{ img: "assets/src/andy-byrne.jpg", cap: "Andy Byrne" }, { img: "assets/src/leo-maccanna.jpg", cap: "Leo Mac Canna" },
             { img: "assets/src/joshi-lokesh.jpg", cap: "Lokesh Joshi" }, { img: "assets/src/andre-fernon.jpg", cap: "Andre Fernon" }] },
 
-    { a: 3, hold: 4, lines: [["On screen", "Funding Ready, Listing Ready, Succession Ready, Exit Ready."]],
+    { a: 3, hold: 4, how: "The four tracks cycle and a blue field floods in.", lines: [["On screen", "Funding Ready, Listing Ready, Succession Ready, Exit Ready."]],
       moves: [[0, 0.7, "Funding Ready in grey on white, a soft blue bloom behind it"],
               [0.7, 1.3, "Listing Ready in the blue gradient"],
               [1.3, 1.68, "A circle floods out from the centre with the moving blue field"],
@@ -149,7 +149,7 @@ window.BOARD = {
       more: ["assets/09a.jpg", "assets/09b.jpg", "assets/09c.jpg", "assets/09d.jpg"], keys: [0.35, 1.0, 1.9, 3.6],
       ref: { name: "Google Vids", win: "One word after another on a moving field" } },
 
-    { a: 3, hold: 5.5, lines: [["On screen", "The Corporate Finance Autopilot."]],
+    { a: 3, hold: 5.5, how: "Every piece falls into the mark and the logo returns.", lines: [["On screen", "The Corporate Finance Autopilot."]],
       moves: [[0, 2.1, "The pieces of the film hang round the title at three depths: the pill, an Assess chip, the folder, a tick, a photo, €203,121, a chart glyph and the 76 ring"],
               [2.1, 2.5, "The title blurs away"],
               [2.3, 3.0, "The pieces fall into the centre on the split curve"],

@@ -26,8 +26,8 @@ $('meta').textContent = 'Storyboard, ' + B.date;
 $('music').innerHTML = '<h3>Music and voiceover</h3>' + `<p class="mnote">${esc(B.music.note)}</p>`;
 
 /* boards */
-const refClip = s => `<figure><div class="fwrap"><video class="fimg" src="${esc(s.rv)}" muted loop playsinline preload="none" aria-label="Reference move for shot ${s.n}: ${esc(s.ref.win)}"></video><span class="rtag">Reference</span></div><figcaption><b>Ref</b>${esc(s.ref.win)}, ${esc(s.ref.name)}</figcaption></figure>`;
-const ours = s => `<figure><div class="fwrap"><video class="fimg" src="${esc(s.mv)}" poster="${esc(s.ma)}" muted loop playsinline preload="none" aria-label="Our animation of shot ${s.n}: ${esc(s.fa)}, then ${esc(s.fb)}"></video><span class="rtag ours">Ours</span></div><figcaption><b>${s.n}</b>${esc(s.fb)}</figcaption></figure>`;
+const refClip = s => `<figure><div class="fwrap"><video class="fimg" src="${esc(s.rv)}" muted loop playsinline preload="none" aria-label="Reference move for shot ${s.n}: ${esc(s.ref.win)}"></video><span class="rtag">Reference</span></div><figcaption><b>Ref</b>${esc(s.ref.name)}</figcaption></figure>`;
+const ours = s => `<figure><div class="fwrap"><video class="fimg" src="${esc(s.mv)}" poster="${esc(s.ma)}" muted loop playsinline preload="none" aria-label="Our animation of shot ${s.n}: ${esc(s.fa)}, then ${esc(s.fb)}"></video><span class="rtag ours">Ours</span></div><figcaption><b>${s.n}</b>Our animation</figcaption></figure>`;
 const keys = s => `<div class="more">${s.more.map((m, j) => `<figure><img src="${esc(m)}" alt="Shot ${s.n}, frame ${'ABCD'[j]}" loading="lazy" width="1600" height="900"><figcaption><b>${s.n}${'ABCD'[j]}</b>${clock(s.t0 + s.keys[j])}</figcaption></figure>`).join('')}</div>`;
 const line = l => `<p class="line">${l[0] ? `<b>${esc(l[0])}</b>` : ''}${esc(l[1])}</p>`;
 const tsec = x => String(Math.round(x * 100) / 100);
@@ -47,8 +47,7 @@ const board = s => `<article class="shot" id="shot-${s.n}">
   <div class="sfoot${s.src ? '' : ' solo'}">
     <div class="how">
       <div class="lbl"><span>How it moves</span><span class="mono">${clock(s.t0)}, ${sec(s.dur)}</span></div>
-      ${timeline(s)}
-      <ol class="moves">${s.moves.map(m => `<li class="${isHold(m) ? 'hold' : ''}"><span class="t">${tsec(m[0])} to ${tsec(m[1])} s</span><span>${esc(m[2])}</span></li>`).join('')}</ol>
+      <p class="howl">${esc(s.how)}</p>
     </div>
     ${source(s)}
   </div>

@@ -160,3 +160,6 @@ body:not(.ready){overflow:hidden}
 .srcs.n4 img{aspect-ratio:1;object-fit:cover}
 .srcs figcaption{font-size:16px;margin-top:6px}
 .close-band .flogo{height:56px;width:auto;display:block}
+.howl{margin:0;font-size:20px;line-height:1.4;color:var(--ink)}
+.srcs figcaption{display:none}
+.sfoot{margin-top:20px;padding-top:18px}
